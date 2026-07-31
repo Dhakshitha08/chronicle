@@ -118,5 +118,4 @@ assert_sorted() {
     fi
 }
 
-# pass TEST_NAME
 pass() { echo "PASS: $1"; }
