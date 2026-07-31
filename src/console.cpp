@@ -1,60 +1,74 @@
 #include "application_state.hpp"
-#include "input_buffer.hpp"
+#include "command.hpp"
+#include "world_state.hpp"
 
 #include <iostream>
 #include <string>
 
 using namespace std;
 
-void run_console() {
+void run_console()
+{
+    WorldState world;
 
-    InputBuffer buffer;
     string input;
 
-    while (true) {
-
+    while (true)
+    {
         cout << "ironhold> ";
 
         getline(cin, input);
 
+        // Skip empty lines
         if (input.empty())
+        {
             continue;
+        }
 
-        buffer.setInput(input);
-
-        if (input[0] == '.') {
-
-            if (input == ".quit") {
+        // Meta commands
+        if (input[0] == '.')
+        {
+            if (input == ".quit")
+            {
                 break;
             }
-
-            else if (input == ".help") {
-
+            else if (input == ".help")
+            {
                 cout << ".quit       Shut down the world engine\n";
                 cout << ".help       Show this message\n";
                 cout << ".version    Show engine version\n";
                 cout << ".status     Show world status\n";
             }
-
-            else if (input == ".version") {
-
-                cout << "Chronicle v0.1 - Ironhold World Engine\n";
+            else if (input == ".version")
+            {
+                cout << "Chronicle v0.1 - Ironhold World Engine" << endl;
+            }
+            else if (input == ".status")
+            {
+                cout << "World: offline" << endl;
+            }
+            else
+            {
+                cout << "AppState::UNKNOWN\n";
+                cout << "Try .help\n";
             }
 
-            else if (input == ".status") {
-
-                cout << "World: offline\n";
-            }
-
-            else {
-
-                cout << "Unknown command. Try .help\n";
-            }
+            continue;
         }
 
-        else {
+        // World commands
+        Command command;
+        string error;
 
-            cout << "[World command queued: " << input << "]\n";
+        ParseResult result = parseCommand(input, command, error);
+
+        if (result == ParseResult::SUCCESS)
+        {
+            executeCommand(command, world);
+        }
+        else
+        {
+            cout << error << endl;
         }
     }
 }

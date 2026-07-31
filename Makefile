@@ -5,7 +5,9 @@ TARGET = chronicle
 
 SRC = src/main.cpp \
       src/console.cpp \
-      src/input_buffer.cpp
+      src/input_buffer.cpp \
+	  src/world_state.cpp \
+	  src/command.cpp
 
 all: $(TARGET)
 
