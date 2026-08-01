@@ -12,5 +12,6 @@ void call_pager(std::string& input){
     std::ofstream file(filename, std::ios::out | std::ios::app | std::ios::binary);
     file.write(input.data(), input.size());
     file.put('\n');
+    
     file.close();
 }
