@@ -1,7 +1,7 @@
 #include "application_state.hpp"
 #include "command.hpp"
 #include "world_state.hpp"
-
+#include "pager.hpp"
 #include <iostream>
 #include <string>
 
@@ -10,22 +10,15 @@ using namespace std;
 void run_console()
 {
     WorldState world;
-
     string input;
-
     while (true)
     {
         cout << "ironhold> ";
-
         getline(cin, input);
-
-        // Skip empty lines
         if (input.empty())
         {
             continue;
         }
-
-        // Meta commands
         if (input[0] == '.')
         {
             if (input == ".quit")
@@ -55,20 +48,20 @@ void run_console()
 
             continue;
         }
-
-        // World commands
+        else if(input=="ironhold.world"){
+               call_pager(input);
+        }
         Command command;
         string error;
-
         ParseResult result = parseCommand(input, command, error);
-
         if (result == ParseResult::SUCCESS)
         {
-            executeCommand(command, world);
+            executeCommand(command, world,input);
         }
         else
         {
             cout << error << endl;
         }
+
     }
 }

@@ -30,6 +30,6 @@ ParseResult parseCommand(const std::string &input,
                          std::string &error);
 
 void executeCommand(const Command &command,
-                    WorldState &world);
+                    WorldState &world,const std::string& input);
 
 #endif

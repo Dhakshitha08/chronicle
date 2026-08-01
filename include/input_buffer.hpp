@@ -10,11 +10,8 @@ private:
 
 public:
     InputBuffer();
-
     void setInput(const std::string& input);
-
     std::string getInput() const;
-
     int getHistoryCount() const;
 };
 

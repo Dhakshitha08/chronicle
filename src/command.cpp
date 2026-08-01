@@ -1,5 +1,5 @@
 #include "command.hpp"
-
+#include "pager.hpp"
 #include <iostream>
 #include <sstream>
 
@@ -92,13 +92,15 @@ ParseResult parseCommand(const string &input,
 }
 
 void executeCommand(const Command &command,
-                    WorldState &world)
+                    WorldState &world,const string& input)
 {
     if (command.type == CommandType::SPAWN_PLAYER)
     {
         if (world.addPlayer(command.player))
         {
             cout << "Spawned." << endl;
+            std::string modifiable_input = input;
+            call_pager(modifiable_input);
         }
         else
         {
